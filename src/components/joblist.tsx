@@ -9,7 +9,9 @@ export default function JobList ({jobs} : PropContract) {
     return <>
 
     <ul>
-        {jobs.map(job => {
+        {jobs.length === 0 
+         ? <li>Inga jobb</li>
+         : jobs.map(job => {
             return <JobItem key={job.id} job={job}/>
         })}
     </ul>

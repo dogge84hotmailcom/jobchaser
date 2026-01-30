@@ -1,10 +1,20 @@
 import type {Job} from './components/types/job'
+import photosnap from './assets/photosnap.svg'
+import manage from './assets/manage.svg'
+import account from './assets/account.svg'
+import myhome from './assets/myhome.svg'
+import loopstudios from './assets/loop-studios.svg'
+import faceit from './assets/faceit.svg'
+import shortly from './assets/shortly.svg'
+import insure from './assets/insure.svg'
+import eyecam from './assets/eyecam-co.svg'
+import theairfiltercompany from './assets/the-air-filter-company.svg'
 
 export const jobs: Job[] = [
     {
       id: 1,
       company: "Photosnap",
-      logo: "./assets/photosnap.svg",
+      logo: photosnap,
       position: "Senior Frontend Developer",
       role: "Frontend",
       level: "Senior",
@@ -17,7 +27,7 @@ export const jobs: Job[] = [
     {
       id: 2,
       company: "Manage",
-      logo: "./assets/manage.svg",
+      logo: manage,
       position: "Fullstack Developer",
       role: "Fullstack",
       level: "Midweight",
@@ -30,7 +40,7 @@ export const jobs: Job[] = [
     {
       id: 3,
       company: "Account",
-      logo: "./assets/account.svg",
+      logo: account,
       position: "Junior Frontend Developer",
       role: "Frontend",
       level: "Junior",
@@ -43,7 +53,7 @@ export const jobs: Job[] = [
     {
       id: 4,
       company: "MyHome",
-      logo: "./assets/myhome.svg",
+      logo: myhome,
       position: "Junior Frontend Developer",
       role: "Frontend",
       level: "Junior",
@@ -56,7 +66,7 @@ export const jobs: Job[] = [
     {
       id: 5,
       company: "Loop Studios",
-      logo: "./assets/loop-studios.svg",
+      logo: loopstudios,
       position: "Software Engineer",
       role: "Fullstack",
       level: "Midweight",
@@ -69,7 +79,7 @@ export const jobs: Job[] = [
     {
       id: 6,
       company: "FaceIt",
-      logo: "./assets/faceit.svg",
+      logo: faceit,
       position: "Junior Backend Developer",
       role: "Backend",
       level: "Junior",
@@ -82,7 +92,7 @@ export const jobs: Job[] = [
     {
       id: 7,
       company: "Shortly",
-      logo: "./assets/shortly.svg",
+      logo: shortly,
       position: "Junior Developer",
       role: "Frontend",
       level: "Junior",
@@ -95,7 +105,7 @@ export const jobs: Job[] = [
     {
       id: 8,
       company: "Insure",
-      logo: "./assets/insure.svg",
+      logo: insure,
       position: "Junior Frontend Developer",
       role: "Frontend",
       level: "Junior",
@@ -108,7 +118,7 @@ export const jobs: Job[] = [
     {
       id: 9,
       company: "Eyecam Co.",
-      logo: "./assets/eyecam-co.svg",
+      logo: eyecam,
       position: "Full Stack Engineer",
       role: "Fullstack",
       level: "Midweight",
@@ -121,7 +131,7 @@ export const jobs: Job[] = [
     {
       id: 10,
       company: "The Air Filter Company",
-      logo: "./assets/the-air-filter-company.svg",
+      logo: theairfiltercompany,
       position: "Front-end Dev",
       role: "Frontend",
       level: "Junior",
