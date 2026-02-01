@@ -70,6 +70,17 @@ Det innebär att data endast färdas i en riktning, från en förälderkomponent
 
 Det är en hierarkisk struktur över komponenterna i en app/ett projekt. Ett exempel kan vara:
 
+App.tsx (äger data, state)
+| (data/props skickas)
+|
+MoviePage
+|
+|  
+MovieList (håller state, itererar lista)
+| (data/props skickas)
+|
+MovieItem (vet hur en enskild film ska visas)
+
 ## Hur kan man använda konditionell rendering i React?
 
 Det är vanligt att man använder Ternary operator eller Short-circuit:
