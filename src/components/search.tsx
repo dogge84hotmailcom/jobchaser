@@ -13,7 +13,7 @@ const handleSubmit = (eve: React.FormEvent<HTMLFormElement>) => {
     return (
 <form onSubmit = {handleSubmit}>
         <label> 
-            Search:
+            Search job position:
         <input className="inputSearchWord" type="text" value={searchword} onChange={onSearchChange}></input>   
         </label>
     <button>Submit</button>  
