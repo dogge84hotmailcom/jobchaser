@@ -1,12 +1,47 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import './App.css'
 import JobList from './components/joblist'
-import {jobs} from './data'
 import SearchInput from './components/search' 
+import type {Job} from './components/types/apijobs'
 
-
+// 'https://jobsearch.api.jobtechdev.se/search'
 
 function App() {
+
+  const [results, setResults] = useState<Job[]>([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+
+  useEffect(()=> {
+
+    async function findAllJobs (): Promise<void> {
+
+      try{
+
+        setLoading(true)
+        const getJobs = await fetch('https://jobsearch.api.jobtechdev.se/search')
+
+        if(!getJobs.ok) throw new Error ("Något gick fel vid hämtning!")
+
+          const updatedJobs = await getJobs.json()
+
+          console.log(updatedJobs)
+
+          setResults(updatedJobs.hits)
+          setLoading(false)
+      }
+
+      catch(error){
+        setLoading(false)
+        setError("Fel vid hämtning")
+        
+      }
+
+      
+    }
+
+    findAllJobs()
+  },[])
   
 const [searchword, setSearchWord] = useState("")
 
@@ -16,14 +51,21 @@ const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
 
 
 const filteredJobs = searchword
-? jobs.filter(j => j.position.toLowerCase().includes(searchword.toLowerCase().trim()))
-: jobs
+? results.filter(j => j.headline.toLowerCase().includes(searchword.toLowerCase().trim()))
+: results
 
 
   return (
     <>
     <SearchInput searchword ={searchword} onSearchChange ={handleSearchChange}/>
-      <JobList jobs = {filteredJobs}/>
+
+    {loading && <p>Loading...</p>}
+    {error && <p>{error}</p>}
+
+    {!loading && !error && (
+      <JobList results = {filteredJobs}/>
+    )}
+      
     </>
   )
 }

@@ -1,17 +1,17 @@
-import type {Job} from './types/job'
+import type {Job} from './types/apijobs.ts'
 import JobItem from './jobitem.tsx'
 
-type PropContract = {jobs: Job[]}
+type PropContract = {results: Job[]}
 
 
-export default function JobList ({jobs} : PropContract) {
+export default function JobList ({results} : PropContract) {
 
     return <>
 
     <ul>
-        {jobs.length === 0 
+        {results.length === 0 
          ? <li>Inga jobb</li>
-         : jobs.map(job => {
+         : results.map(job => {
             return <JobItem key={job.id} job={job}/>
         })}
     </ul>
