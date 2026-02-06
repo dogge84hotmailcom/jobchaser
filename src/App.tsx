@@ -14,11 +14,13 @@ function App() {
 
   useEffect(()=> {
 
+
     async function findAllJobs (): Promise<void> {
 
       try{
 
         setLoading(true)
+        
         const getJobs = await fetch('https://jobsearch.api.jobtechdev.se/search')
 
         if(!getJobs.ok) throw new Error ("Något gick fel vid hämtning!")
@@ -27,8 +29,14 @@ function App() {
 
           console.log(updatedJobs)
 
-          setResults(updatedJobs.hits)
-          setLoading(false)
+          // gjorde denna för att visa tydligt att data laddas
+          setTimeout(() => {
+
+            setResults(updatedJobs.hits)
+            setLoading(false)
+          }, 2000)
+
+          
       }
 
       catch(error){
