@@ -1,9 +1,73 @@
-import {router} from '../router'
+import {useState} from 'react'
+import {useForm} from 'react-hook-form'
+
+type RegisterForm = {
+    name: string,
+    email: string,
+    password: string
+}
 
 
 export default function Signup(){
 
+const {register, handleSubmit} = useForm<RegisterForm>()
+
+const onSubmit = (data: RegisterForm) => {
+    console.log(data)
+}
+
+return (
+
+    <form onSubmit= {handleSubmit(onSubmit)}>
+            <label>
+                Name: 
+            <input {...register("name")}></input>
+            </label>
+
+            <label>
+                Email: 
+            <input {...register("email")} ></input>
+            </label>
+
+            <label>
+                Create Password: 
+            <input type="password" {...register("password")} ></input>
+            </label>
+
+            <button type="submit">Sign Up</button>
+            
+        </form>
+)
+
+
+    /*
+    const [name, setName] = useState("")
+    const [email, setEmail] = useState("")
+    const [password, setPassword] = useState("")
+
+       
+const handleSubmit = (eve: React.FormEvent<HTMLFormElement>) => {
+    eve.preventDefault()
+}
+
     return (
-        <p>Formulär för att skapa ett konto</p>
+
+        <form onSubmit= {handleSubmit}>
+            <label>Name: 
+            <input className="inputName" type="text" value={name} onChange= {(e) => setName(e.target.value)}></input>
+            </label>
+
+            <label>Email: 
+            <input className="inputEmail" type="email" value={email} onChange= {(e) => setEmail(e.target.value)} ></input>
+            </label>
+
+            <label>Create Password: 
+            <input className="createPassword" type="text" value={password} onChange= {(e) => setPassword(e.target.value)} ></input>
+            </label>
+
+            <button type="submit">Sign Up</button>
+            
+        </form>
     )
+        */
 }
