@@ -10,7 +10,7 @@ export default function JobList ({results} : PropContract) {
 
     <ul>
         {results.length === 0 
-         ? <li>Inga jobb</li>
+         ? <li>No jobs</li>
          : results.map(job => {
             return <JobItem key={job.id} job={job}/>
         })}
