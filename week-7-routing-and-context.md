@@ -33,11 +33,31 @@
 
 ## Teori / reflektionsfrågor
 
-- Vad menas med routing i en webapp?
-- Vad är fördelar / nackdelar med kodbaserad routing vs. filbaserad?
-- Vad är fördelarna med att använda React Hook Form?
-- Vad är syftet med Context API?
-- Vilket problem med props löser Context?
+## Vad menas med routing i en webapp?
+
+Det är systemet för hur en app avgör vilken vy som ska visas beroende på url:en. Om url:en ändras matchas den
+emot en viss route och rätt komponent renderas.
+
+## Vad är fördelar / nackdelar med kodbaserad routing vs. filbaserad?
+
+Vid kodbaserad routing samlar man denna navigering på ett ställe, i en routerfil, vilket gör det hela mer
+överskådligt och lättare att ändra om det skulle behövas. Man kan även göra en app mer dynamisk genom att
+ändra en rutt beroende på olika behörigheter, status, event eller annat. Fördelen med filbaserad routing kan
+vara att det innebär mindre kod och den går ofta snabbare att förstå.
+
+## Vad är fördelarna med att använda React Hook Form?
+
+En stor fördel är att du använder ett förpreparerat bibliotek med färdiga funktioner och beteenden som gör
+att vissa saker sker automatiskt utan att du måste programmera det, som att ändra fokus i ett inputfält eller att hantera vissa fel. En annan fördel är att Hook Form minskar antal gånger en sida behöver ändra sitt utseende (rendering) vilket gör hela appen snabbare och höjer prestandan.
+
+## Vad är syftet med Context API?
+
+Syftet är att göra ett state/tillstånd inom appen globalt i komponentträdet. Ofta hamnar ansvaret hos en förälderkomponent, och flera barnkomponenter kan nå datan oavsett var de befinner sig i relation till föräldern.
+
+## Vilket problem med props löser Context?
+
+Det löser problemet som kallas **prop drilling** och som innebär att data måste färdas via komponenter som inte har
+användning för den, bara för att de ligger som ett mellanled i hierarkin. Det gör i sin tur att koden blir svårare att underhålla.
 
 ## Extrauppgifter
 
