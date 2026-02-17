@@ -1,13 +1,12 @@
-user -
+users -
 id
 email
-applied jobs id:s?
 
 jobs -
 id
 job title
 job employer
-user id?
+user id
 
 +-----------------+ +------------------+
 | User | | Job |
