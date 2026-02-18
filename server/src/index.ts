@@ -7,6 +7,10 @@ const port = 3000;
 
 const app = express();
 
+app.get('/health', (req, res) => {
+    res.json({status: "ok"})
+})
+
 async function createUserTable() {
 
     try {
@@ -67,7 +71,10 @@ app.post('/users', async (req, res) => {
 app.get('/users', async (req, res) => {
   try {
     const result = await pool.query('SELECT * FROM users');
-    res.json(result.rows);
+   
+    
+
+     res.json(result.rows);
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: 'Kunde inte hämta users' });
@@ -79,6 +86,9 @@ app.get('/users/:id', async (req, res) => {
   const { id } = req.params;
   try {
     const result = await pool.query('SELECT * FROM users WHERE id = $1', [id]);
+    if(result.rows.length === 0){
+       return  res.status(404).json({error: "Kunde inte hitta denna användare"})
+    }
     res.json(result.rows[0]);
   } catch (error) {
     console.error(error);
