@@ -72,9 +72,22 @@
 
 ### Node.js och Express
 
-- Vad är Node.js och hur skiljer det sig från att köra JavaScript i webbläsaren?
-- Vad är en **route** i backend-sammanhang och hur fungerar den?
-- Vilka problem löser Express.js och varför används det istället för att bygga allt från grunden?
+## Vad är Node.js och hur skiljer det sig från att köra JavaScript i webbläsaren?
+
+Node.js är en plattform som erbjuder en miljö där man kan köra Javascript på en dator/server istället för
+en browser. Med Node.js kan man använda Javascript för att upprätta en server, prata med en databas, läsa filer och att skapa API:er, men det kan även användas för frontend-kod. Utan Node.js kan Javascript endast köras i en browser.
+
+## Vad är en **route** i backend-sammanhang och hur fungerar den?
+
+En **route** inom backend är en hänvisning/adress på servern. Genom på förhand angivna endpoints kopplas en viss HTTP-request samman med en kod på backend-sidan. Man kan på detta sätt hämta (GET), skapa (POST), ändra (PUT) eller ta bort (DELETE) data.
+
+## Vilka problem löser Express.js och varför används det istället för att bygga allt från grunden?
+
+Express.js är ett ramverk till Node.js som erbjuder enkla lösningar för backend-utveckling. Detta genom olika
+funktioner som är skapade för att hantera bl.a. routing, API-förfrågningar och kommunikation med databaser på ett
+minimalistiskt sätt. Det innebär mindre kod och snabbare lösningar för utvecklaren. Express har t.ex. färdiga
+lösningar för att skapa routing och hantera response och request, vilket man hade varit tvungen att skriva från
+grunden annars.
 
 ### SQL och databaser
 
