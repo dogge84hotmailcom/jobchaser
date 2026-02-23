@@ -91,34 +91,68 @@ grunden annars.
 
 ### SQL och databaser
 
-- Vad är SQL och vad står förkortningen för?
-- Vilka är de vanligaste SQL-databaserna (PostgreSQL, MySQL, SQLite, SQL Server) och vad skiljer dem åt?
-- Förstå följande databasbegrepp:
-  - **Tabell** – en strukturerad samling av relaterade data
-  - **Rad (record)** – en enskild post i tabellen
-  - **Kolumn (field)** – en specifik egenskap/attribut
-  - **Primärnyckel (primary key)** – unikt identifierande värde för varje rad
-  - **Främmande nyckel (foreign key)** – referens till en primärnyckel i en annan tabell
-  - **Relation** – koppling mellan tabeller
+## Vad är SQL och vad står förkortningen för?
+
+SQL står för **Structured Query Language** och är ett deklarativt frågespråk som används för att hantera
+relationsdatabaser, dvs databaser som organiserar sin data i tabeller. SQL används för att kommunicera med
+dessa databaser och för att hämta, uppdatera, radera eller manipulera datan.
+
+## Vilka är de vanligaste SQL-databaserna (PostgreSQL, MySQL, SQLite, SQL Server) och vad skiljer dem åt?
+
+Det som skiljer dessa databaser åt kan vara vilka datatyper de stödjer, hur väl lämpade de är för större respektive mindre projekt, om de är open source (gratis) eller kräver en licens för att använda, hur väl de kan hantera komplex data, hur strikt de följer SQL-standard, och de kan även skilja sig åt i syntaxen.
+**PostgreSQL** - Open source, strikt SQL-standard och kan hantera komplex data.
+**MySQL** - mindre strikt historiskt, snabb och enkel.
+**SQLite** - mer lämpad för små appar, hanteras inte av en separat server utan är filbaserad.
+**SQL Server** - vanlig bland företag och i Windows-miljöer.
+
+## Förstå följande databasbegrepp:
+
+- **Tabell** – en strukturerad samling av relaterade data
+- **Rad (record)** – en enskild post i tabellen
+- **Kolumn (field)** – en specifik egenskap/attribut
+- **Primärnyckel (primary key)** – unikt identifierande värde för varje rad
+- **Främmande nyckel (foreign key)** – referens till en primärnyckel i en annan tabell
+- **Relation** – koppling mellan tabeller
 
 ### Databasmodellering
 
-- Vad är ett ER-diagram (Entity-Relationship) och varför är det användbart?
-- Förklara de tre typerna av relationer och hur de används för att skapa kopplingar mellan tabeller:
-  - **One-to-one** – en post relaterar till exakt en annan post
-  - **One-to-many** – en post kan relatera till flera andra poster
-  - **Many-to-many** – flera poster kan relatera till flera andra poster
+## Vad är ett ER-diagram (Entity-Relationship) och varför är det användbart?
+
+Det är ett sätt att visualisera uppbyggnaden av en databas. Man visa vilka entiteter (i regel objekt) som finns, vilka attribut de har och hur de är sammankopplade i projektet.
+
+## Förklara de tre typerna av relationer och hur de används för att skapa kopplingar mellan tabeller:
+
+- **One-to-one** – en post relaterar till exakt en annan post
+- **One-to-many** – en post kan relatera till flera andra poster
+- **Many-to-many** – flera poster kan relatera till flera andra poster
 
 ### API-testning och HTTP
 
-- Vad är syftet med verktyg som Thunder Client och Postman?
-- Vilka är de vanligaste HTTP-metoderna (GET, POST, PUT, DELETE) och när används de?
-- Lär dig de viktigaste HTTP-statuskoderna:
-  - **2xx** – Lyckade förfrågningar (200 OK, 201 Created, 204 No Content)
-  - **4xx** – Klientfel (400 Bad Request, 401 Unauthorized, 404 Not Found)
-  - **5xx** – Serverfel (500 Internal Server Error)
+## Vad är syftet med verktyg som Thunder Client och Postman?
+
+Det är att testa API endpoints i ett projekt utan att man behöver bygga faktiska element för det i koden. Dessa verktyg testar således att hämta, ändra, skapa och deleta data i databasen och visa resultatet i en terminal istället för att det ska bli synligt i browsern.
+
+## Vilka är de vanligaste HTTP-metoderna (GET, POST, PUT, DELETE) och när används de?
+
+**GET** - Hämta data från en databas
+**POST** - Skapa data i en databas
+**PUT** - Ändra data i en databas
+**DELETE** - Ta bort data ur en databas
+
+## Lär dig de viktigaste HTTP-statuskoderna:
+
+- **2xx** – Lyckade förfrågningar (200 OK, 201 Created, 204 No Content)
+- **4xx** – Klientfel (400 Bad Request, 401 Unauthorized, 404 Not Found)
+- **5xx** – Serverfel (500 Internal Server Error)
 
 ### SQL vs NoSQL
 
-- Vad är skillnaden mellan en SQL-databas (relationsdatabas) och en NoSQL-databas (t.ex. MongoDB)?
-- I vilka situationer passar respektive databastyp bäst?
+## Vad är skillnaden mellan en SQL-databas (relationsdatabas) och en NoSQL-databas (t.ex. MongoDB)?
+
+Skillnaden ligger i hur datan är organiserad. I en relationsdatabas ligger informationen i tabeller med
+kolumner och rader. En NoSQL-databas är mindre strukturerad och tillåter flera olika sätt att lagra
+datan på, t.ex. som JSON-data, key value-poster eller som grafer.
+
+## I vilka situationer passar respektive databastyp bäst?
+
+NoSQL används främst när datan som behöver lagras kan se olika ut, t.ex. för appar med många användare. SQL används när man på förhand vet att datan kommer att vara strukturerad på ett visst sätt och sok lämpar sig för tabeller, t.ex vid tydliga entiteter som produkter i en försäljningsapp.
