@@ -4,13 +4,11 @@ const {Pool} = pkg
 
 const pool = new Pool(
     {
-        host: 'localhost',
-  port: 5432,
-  user: 'postgres',
-  password: 'Murray1987!', 
-  database: 'jobchaser'
+        connectionString: process.env.DATABASE_URL
     }
 )
+
+console.log("PASSWORD:", process.env.DB_PASSWORD);
 
 pool.connect()
   .then(client => {

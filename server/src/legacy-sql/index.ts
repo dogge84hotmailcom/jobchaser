@@ -1,7 +1,9 @@
+import 'dotenv/config'
 import express from 'express'
 import type {Request, Response} from 'express'
 import './db.js'
 import pool from './db.js'
+
 
 const port = 3000;
 

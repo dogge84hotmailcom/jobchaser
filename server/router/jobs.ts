@@ -1,0 +1,167 @@
+import { Router } from "express";
+import { db } from "./index.ts"; 
+import { jobs } from "../src/db/schema.ts"; 
+import type { Request, Response } from "express";
+import { eq } from "drizzle-orm";
+
+const router = Router();
+
+// GET alla jobb
+
+router.get("/", async (req: Request, res: Response) => {
+    try {
+        const allJobs = await db.select().from(jobs);
+        res.json(allJobs)
+    }
+    catch (err){
+        console.error(err)
+        res.status(500).json({message: "Error when fetching jobs"})
+    }
+})
+
+// GET ett specifikt jobb
+
+router.get("/:id", async (req: Request, res: Response) => {
+    const {id} = req.params;
+
+    try {
+        const job = await db.select().from(jobs).where(eq(jobs.id, (Number(id))))
+        if(job.length === 0) return res.status(404).json({message: "No jobs found"})
+            res.json(job[0])
+    }
+    catch(err){
+        console.error(err)
+        res.status(500).json({message: "Error when fetching job"})
+    }
+})
+
+// POST skapa ett jobb
+
+router.post("/jobs", async (req: Request, res: Response) => {
+    try{
+        const {job_title, job_employer, user_id} = req.body;
+
+        if(!job_title || !job_employer){
+            return res.status(400).json({error: "Job title or employer are missing."})
+        }
+
+        const [newJob] = await db
+        .insert(jobs)
+        .values({
+            job_title,
+            job_employer,
+            user_id
+        })
+        .returning()
+
+        res.status(201).json(newJob)
+    }
+
+    catch (err){
+        console.error(err)
+        res.status(500).json({error: "Something went wrong"})
+    }
+})
+
+// PUT uppdatera alla fält för ett jobb
+
+router.put("/jobs/:id", async (req: Request, res: Response) => {
+
+    try{
+        const id = Number(req.params.id)
+         const {job_title, job_employer, user_id} = req.body;
+
+
+    if (!job_title || !job_employer) {
+      return res.status(400).json({ error: "Job title or employer are missing." });
+    }
+
+    const [updatedJob] = await db
+    .update(jobs)
+    .set({
+        job_title,
+        job_employer,
+        user_id
+    })
+    .where(eq(jobs.id, Number(id)))
+    .returning()
+
+    if (!updatedJob) {
+      return res.status(404).json({ error: "Job not found." });
+    }
+
+    res.status(200).json(updatedJob)
+
+    }
+
+    catch(err){
+        console.error(err)
+        res.status(500).json({error: "Something went wrong"})
+
+    }
+})
+
+// PATCH uppdatera endast ett fält
+
+router.patch("/jobs/:id", async (req: Request, res: Response) => {
+
+    try{
+        const id = Number(req.params.id)
+        const {job_title, job_employer, user_id} = req.body
+
+        // Skapa tomt objekt och fyll det med det värdet som har uppdaterats
+
+        const updateFields: Partial<typeof req.body> = {}
+
+        if(job_title !== undefined) updateFields.job_title = job_title;
+        if(job_employer !== undefined) updateFields.job_employer = job_employer;
+        if(user_id !== undefined) updateFields.user_id = user_id
+
+        if(Object.keys(updateFields).length === 0){
+            return res.status(400).json({error: "No fields to update"})
+        }
+
+        const [updatedJob] = await db
+        .update(jobs)
+        .set(updateFields).where(eq(jobs.id, Number(id)))
+        .returning()
+
+        
+        if (!updatedJob) {
+        return res.status(404).json({ error: "Job not found." });
+    }
+
+    res.status(200).json(updatedJob)
+    }
+    catch (err){
+        console.error(err)
+        res.status(500).json({error: "Something went wrong"})
+
+    }
+})
+
+// DELETE 
+
+router.delete("/jobs/:id", async (req: Request, res: Response) => {
+
+    try{
+        const id = Number(req.params.id)
+
+        const deletedCount = await db
+        .delete(jobs)
+        .where(eq(jobs.id, Number(id)))
+        .returning()
+
+        if (deletedCount.length === 0) {
+        return res.status(404).json({ error: "Job not found." });
+    }
+
+    res.status(200).json({message: "Job deleted successfully!"})
+    }
+
+    catch(err){
+        console.error(err)
+        res.status(500).json({error: "Something went wrong"})
+
+    }
+})
