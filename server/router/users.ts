@@ -1,0 +1,87 @@
+import { Router } from "express";
+import { db } from "./index.ts"; 
+import { users } from "../src/db/schema.ts"; 
+import type { Request, Response } from "express";
+import { eq } from "drizzle-orm";
+
+
+const router = Router();
+
+// GET alla users
+
+router.get("/", async (req: Request, res: Response) => {
+    try {
+        const allUsers = await db.select().from(users);
+        res.json(allUsers)
+    }
+    catch (err){
+        console.error(err)
+        res.status(500).json({message: "Error when fetching users"})
+    }
+})
+
+// GET en specifik user
+
+router.get("/:id", async (req: Request, res: Response) => {
+    const {id} = req.params;
+
+    try {
+        const user = await db.select().from(users).where(eq(users.id, (Number(id))))
+        if(user.length === 0) return res.status(404).json({message: "No user found"})
+            res.json(user[0])
+    }
+    catch(err){
+        console.error(err)
+        res.status(500).json({message: "Error when fetching user"})
+    }
+})
+
+
+router.post("/", async (req: Request, res: Response) => {
+    try{
+        const {email} = req.body;
+
+        if(!email){
+            return res.status(400).json({error: "Email info is missing."})
+        }
+
+        const [newUser] = await db
+        .insert(users)
+        .values({
+            email
+        })
+        .returning()
+
+        res.status(201).json(newUser)
+    }
+
+    catch (err){
+        console.error(err)
+        res.status(500).json({error: "Something went wrong"})
+    }
+})
+
+
+router.delete("/:id", async (req: Request, res: Response) => {
+
+    try{
+        const id = Number(req.params.id)
+
+        const deletedUser = await db
+        .delete(users)
+        .where(eq(users.id, Number(id)))
+        .returning()
+
+        if (deletedUser.length === 0) {
+        return res.status(404).json({ error: "User not found." });
+    }
+
+    res.status(200).json({message: "User deleted successfully!"})
+    }
+
+    catch(err){
+        console.error(err)
+        res.status(500).json({error: "Something went wrong"})
+
+    }
+})
