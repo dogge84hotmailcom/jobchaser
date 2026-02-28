@@ -1,6 +1,6 @@
 import { Router } from "express";
-import { db } from "./index.ts"; 
-import { jobs } from "../src/db/schema.ts"; 
+import { db } from "../db/index.js"; 
+import { jobs } from "../db/schema.js"; 
 import type { Request, Response } from "express";
 import { eq } from "drizzle-orm";
 
@@ -11,7 +11,7 @@ const router = Router();
 router.get("/", async (req: Request, res: Response) => {
     try {
         const allJobs = await db.select().from(jobs);
-        res.json(allJobs)
+        res.status(200).json(allJobs)
     }
     catch (err){
         console.error(err)
@@ -27,7 +27,7 @@ router.get("/:id", async (req: Request, res: Response) => {
     try {
         const job = await db.select().from(jobs).where(eq(jobs.id, (Number(id))))
         if(job.length === 0) return res.status(404).json({message: "No jobs found"})
-            res.json(job[0])
+            res.status(200).json(job[0])
     }
     catch(err){
         console.error(err)
@@ -165,3 +165,5 @@ router.delete("/jobs/:id", async (req: Request, res: Response) => {
 
     }
 })
+
+export default router

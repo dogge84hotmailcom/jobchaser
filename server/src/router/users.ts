@@ -1,6 +1,6 @@
 import { Router } from "express";
-import { db } from "./index.ts"; 
-import { users } from "../src/db/schema.ts"; 
+import { db } from "../db/index.js"; 
+import { users } from "../db/schema.js"; 
 import type { Request, Response } from "express";
 import { eq } from "drizzle-orm";
 
@@ -12,7 +12,7 @@ const router = Router();
 router.get("/", async (req: Request, res: Response) => {
     try {
         const allUsers = await db.select().from(users);
-        res.json(allUsers)
+        res.status(200).json(allUsers)
     }
     catch (err){
         console.error(err)
@@ -28,7 +28,7 @@ router.get("/:id", async (req: Request, res: Response) => {
     try {
         const user = await db.select().from(users).where(eq(users.id, (Number(id))))
         if(user.length === 0) return res.status(404).json({message: "No user found"})
-            res.json(user[0])
+            res.status(200).json(user[0])
     }
     catch(err){
         console.error(err)
@@ -85,3 +85,5 @@ router.delete("/:id", async (req: Request, res: Response) => {
 
     }
 })
+
+export default router

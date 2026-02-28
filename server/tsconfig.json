@@ -44,5 +44,5 @@
     "moduleDetection": "force",
     "skipLibCheck": true,
   },
-  "include": ["src", "router/index.ts"]
+  "include": ["src", "src/db/index.ts"]
 }
