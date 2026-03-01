@@ -71,37 +71,66 @@
 
 ### REST-arkitektur
 
-- Vad står REST för (Representational State Transfer) och vilka principer är viktiga?
-  - **Stateless** – Varje request innehåller all nödvändig information.
-  - **Uniform interface** – Konsekvent användning av HTTP-metoder och URL-struktur.
-  - **Resource-based** – URL:er representerar resurser (t.ex. `/jobs`, `/users`).
-- Hur bör URL-strukturen se ut i ett RESTful API?
+## Vad står REST för (Representational State Transfer) och vilka principer är viktiga?
+
+- **Stateless** – Varje request innehåller all nödvändig information.
+- **Uniform interface** – Konsekvent användning av HTTP-metoder och URL-struktur.
+- **Resource-based** – URL:er representerar resurser (t.ex. `/jobs`, `/users`).
+
+## Hur bör URL-strukturen se ut i ett RESTful API?
+
+Protokoll, namnet på värden, den lokala porten samt resursen. Den ska representera en resurs och den ska
+använda substantiv.
 
 ### HTTP-metoder
 
-- Vad är skillnaden mellan de olika HTTP-metoderna?
-  - **GET** – Hämta data (idempotent, ingen sidoeffekt).
-  - **POST** – Skapa ny resurs.
-  - **PUT** – Ersätt hela resursen.
-  - **PATCH** – Uppdatera delar av resursen.
-  - **DELETE** – Ta bort resurs.
-- Vad betyder "idempotent" och vilka metoder är idempotenta?
+## Vad är skillnaden mellan de olika HTTP-metoderna?
+
+- **GET** – Hämta data (idempotent, ingen sidoeffekt).
+- **POST** – Skapa ny resurs.
+- **PUT** – Ersätt hela resursen.
+- **PATCH** – Uppdatera delar av resursen.
+- **DELETE** – Ta bort resurs.
+
+## Vad betyder "idempotent" och vilka metoder är idempotenta?
+
+Man kan göra en request ett oändligt antal gånger med samma resultat som den första gången. GET, PUT, DELETE
+är idempotenta metoder.
 
 ### ORM och Drizzle
 
-- Vad är en ORM (Object-Relational Mapping) och varför används det?
-- Vilka fördelar ger Drizzle jämfört med att skriva rå SQL?
-  - Typsäkerhet med TypeScript.
-  - Enklare att underhålla och refaktorera.
-  - Skydd mot SQL-injection.
-  - Automatisk hantering av relationer.
-- Vad är nackdelarna med att använda en ORM?
+## Vad är en ORM (Object-Relational Mapping) och varför används det?
+
+Man kan med ORM använda objektorienterad kod, Javascript/Typescript, för att kommunicera med en relationsdatabas. Det gör att koden ser mer läsbar ut, minskar risk för SQL-injection(hacker-attack mot databasen) och varnar för fel i koden redan vid kompilering istället för vid körning.
+
+## Vilka fördelar ger Drizzle jämfört med att skriva rå SQL?
+
+- Typsäkerhet med TypeScript.
+- Enklare att underhålla och refaktorera.
+- Skydd mot SQL-injection.
+- Automatisk hantering av relationer.
+
+## Vad är nackdelarna med att använda en ORM?
+
+- Vid mer avancerad databashantering är ofta SQL att föredra framför ORM.
+- Prestandan blir sämre för ORM vid större operationer.
+- Mindre flexibel än rå SQL.
 
 ### Felhantering
 
-- Varför är korrekt felhantering viktigt i ett API?
-- Hur bör felmeddelanden struktureras för att vara användbara för klienten?
-- Vad är skillnaden mellan klientfel (4xx) och serverfel (5xx)?
+## Varför är korrekt felhantering viktigt i ett API?
+
+Den är nödvändig för att utvecklaren vid debugging ska få veta varför ett visst problem uppstod, det förhindrar
+att känslig information läcker, skickar relevant info till klienten.
+
+## Hur bör felmeddelanden struktureras för att vara användbara för klienten?
+
+De bör vara i JSON-format och vara tydliga med vad felet var, de bör även vara konsekventa.
+
+## Vad är skillnaden mellan klientfel (4xx) och serverfel (5xx)?
+
+Vid klientfel är det i regel användaren som har begått felet genom att t.ex. ha fyllt i ett formulär på ett
+felaktigt sätt. Vid serverfel ligger felet hos backend/server, trots att förfrågan hos användaren var korrekt.
 
 ## Extrauppgifter
 
