@@ -37,12 +37,13 @@ router.get("/:id", async (req: Request, res: Response) => {
 
 // POST skapa ett jobb
 
-router.post("/jobs", async (req: Request, res: Response) => {
+router.post("/", async (req: Request, res: Response) => {
     try{
-        const {job_title, job_employer, user_id} = req.body;
+        console.log(req.path)
+        const {job_title, job_employer, city, user_id} = req.body;
 
-        if(!job_title || !job_employer){
-            return res.status(400).json({error: "Job title or employer are missing."})
+        if(!job_title || !job_employer || !city){
+            return res.status(400).json({error: "Job title, city or employer are missing."})
         }
 
         const [newJob] = await db
@@ -50,6 +51,7 @@ router.post("/jobs", async (req: Request, res: Response) => {
         .values({
             job_title,
             job_employer,
+            city,
             user_id
         })
         .returning()

@@ -10,6 +10,7 @@ const router = Router();
 // GET alla users
 
 router.get("/", async (req: Request, res: Response) => {
+    console.log("Fetching users, DB URL:", process.env.DATABASE_URL);
     try {
         const allUsers = await db.select().from(users);
         res.status(200).json(allUsers)
