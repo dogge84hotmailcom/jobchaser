@@ -1,5 +1,5 @@
 {
-  "id": "93666684-4a28-4081-8445-c37090a6f0d9",
+  "id": "7b38118d-a20b-47fb-b3d5-1e6dfc262513",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -22,6 +22,12 @@
         },
         "job_employer": {
           "name": "job_employer",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "city": {
+          "name": "city",
           "type": "varchar",
           "primaryKey": false,
           "notNull": true
@@ -65,9 +71,21 @@
           "primaryKey": true,
           "notNull": true
         },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
         "email": {
           "name": "email",
           "type": "varchar",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "password": {
+          "name": "password",
+          "type": "text",
           "primaryKey": false,
           "notNull": true
         }

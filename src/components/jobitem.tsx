@@ -1,28 +1,30 @@
-import type {Job} from './types/apijobs'
+import type { Job } from "./types/apijobs";
 
+type PropContract = { job: Job };
 
-type PropContract = {job: Job}
+export default function JobItem({ job }: PropContract) {
+  let lastDate = job.application_deadline
+    ? new Date(job.application_deadline).toLocaleDateString()
+    : "No last date for application";
 
-
-export default function JobItem ({job} : PropContract){
-
-
-    let lastDate = job.application_deadline ? new Date(job.application_deadline).toLocaleDateString() : "No last date for application"
-    
-    return (
-
-        <li>
-            <h3>{job.headline}</h3>
-            <p>{job.employer?.name}</p>
-            <p>Last application date: {lastDate}</p>
-            <p>Employer location: {job.workplace_address?.city}</p>
-             {
-                job.logo_url && (
-                    <img src={job.logo_url} alt={`${job.employer?.name} logo`} />
-                )}
-            <p><a href={job.webpage_url}>Link to company website</a></p>
-            <br></br>
-        </li>    
-
-    )
+  return (
+    <li>
+      <h3>{job.headline}</h3>
+      <p>{job.employer?.name}</p>
+      <p>Last application date: {lastDate}</p>
+      <p>Employer location: {job.workplace_address?.city ?? "unknown"}</p>
+      {job.logo_url && (
+        <img
+          src={job.logo_url}
+          alt={`${job.employer?.name ?? "Company"} logo`}
+        />
+      )}
+      <p>
+        <a href={job.webpage_url} target="_blank ">
+          Link to company website
+        </a>
+      </p>
+      <br></br>
+    </li>
+  );
 }

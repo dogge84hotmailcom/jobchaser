@@ -1,9 +1,11 @@
-import {pgTable, serial, varchar, integer } from "drizzle-orm/pg-core"
+import {pgTable, serial, varchar, integer, text } from "drizzle-orm/pg-core"
 
 export const users = pgTable("users", {
 
     id: serial("id").primaryKey(),
-    email: varchar("email").notNull().unique()
+    name: text("name").notNull(),
+    email: varchar("email").notNull().unique(),
+    password: text("password").notNull()
 })
 
 export const jobs = pgTable("jobs", {

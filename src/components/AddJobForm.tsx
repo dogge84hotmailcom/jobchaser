@@ -1,12 +1,17 @@
 import type { NewJob } from "./types/addNewJob";
 import { useState } from "react";
 import type { Job } from "./types/apijobs";
+import type { SavedJob } from "./types/savedJobs";
 
 type AddJobFormProps = {
-  setResults: React.Dispatch<React.SetStateAction<Job[]>>;
+  setSavedJobs: React.Dispatch<React.SetStateAction<SavedJob[]>>;
+  setLatestJob: React.Dispatch<React.SetStateAction<SavedJob | null>>;
 };
 
-export default function AddJobForm({ setResults }: AddJobFormProps) {
+export default function AddJobForm({
+  setSavedJobs,
+  setLatestJob,
+}: AddJobFormProps) {
   const [newJob, setNewJob] = useState<NewJob>({
     headline: "",
     employer: { name: "" },
@@ -53,7 +58,8 @@ export default function AddJobForm({ setResults }: AddJobFormProps) {
       return;
     }
     const savedJob = await result.json();
-    setResults((prev) => [...prev, savedJob]);
+    setSavedJobs((prev) => [...prev, savedJob]);
+    setLatestJob(savedJob);
 
     setNewJob({
       headline: "",

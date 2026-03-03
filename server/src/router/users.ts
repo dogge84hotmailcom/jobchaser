@@ -40,16 +40,18 @@ router.get("/:id", async (req: Request, res: Response) => {
 
 router.post("/", async (req: Request, res: Response) => {
     try{
-        const {email} = req.body;
+        const {name, email, password} = req.body;
 
-        if(!email){
+        if(!email || !name || !password){
             return res.status(400).json({error: "Email info is missing."})
         }
 
         const [newUser] = await db
         .insert(users)
         .values({
-            email
+            name,
+            email,
+            password
         })
         .returning()
 
