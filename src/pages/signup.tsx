@@ -1,46 +1,58 @@
-import {useState} from 'react'
-import {useForm} from 'react-hook-form'
+import { useState } from "react";
+import { useForm } from "react-hook-form";
 
 type RegisterForm = {
-    name: string,
-    email: string,
-    password: string
-}
+  name: string;
+  email: string;
+  password: string;
+};
 
+export default function Signup() {
+  const { register, handleSubmit } = useForm<RegisterForm>();
 
-export default function Signup(){
+  const onSubmit = async (data: RegisterForm) => {
+    try {
+      const res = await fetch("http://localhost:3000/auth/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
 
-const {register, handleSubmit} = useForm<RegisterForm>()
+      if (!res.ok) {
+        const errorData = await res.json();
+        console.error("Signup failed: ", errorData);
+        return;
+      }
 
-const onSubmit = (data: RegisterForm) => {
-    console.log(data)
-}
+      const newUser = await res.json();
+      console.log("New user created: ", newUser);
+    } catch (err) {
+      console.error("Error occured with signup: ", err);
+    }
+  };
 
-return (
+  return (
+    <form onSubmit={handleSubmit(onSubmit)}>
+      <label>
+        Name:
+        <input {...register("name")}></input>
+      </label>
 
-    <form onSubmit= {handleSubmit(onSubmit)}>
-            <label>
-                Name: 
-            <input {...register("name")}></input>
-            </label>
+      <label>
+        Email:
+        <input {...register("email")}></input>
+      </label>
 
-            <label>
-                Email: 
-            <input {...register("email")} ></input>
-            </label>
+      <label>
+        Create Password:
+        <input type="password" {...register("password")}></input>
+      </label>
 
-            <label>
-                Create Password: 
-            <input type="password" {...register("password")} ></input>
-            </label>
+      <button type="submit">Sign Up</button>
+    </form>
+  );
 
-            <button type="submit">Sign Up</button>
-            
-        </form>
-)
-
-
-    /*
+  /*
     const [name, setName] = useState("")
     const [email, setEmail] = useState("")
     const [password, setPassword] = useState("")

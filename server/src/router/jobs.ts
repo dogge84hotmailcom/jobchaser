@@ -2,15 +2,20 @@ import { Router } from "express";
 import { db } from "../db/index.js"; 
 import { jobs } from "../db/schema.js"; 
 import type { Request, Response } from "express";
-import { eq } from "drizzle-orm";
+import { eq, and } from "drizzle-orm";
 
 const router = Router();
 
 // GET alla jobb
 
 router.get("/", async (req: Request, res: Response) => {
+
     try {
-        const allJobs = await db.select().from(jobs);
+
+        const userId = (req as any).user.id;
+        const allJobs = await db.select()
+        .from(jobs)
+        .where(eq(jobs.user_id, userId));
         res.status(200).json(allJobs)
     }
     catch (err){
@@ -42,6 +47,8 @@ router.post("/", async (req: Request, res: Response) => {
         console.log(req.path)
         const {job_title, job_employer, city, user_id} = req.body;
 
+        const userId = (req as any).user.id
+
         if(!job_title || !job_employer || !city){
             return res.status(400).json({error: "Job title, city or employer are missing."})
         }
@@ -52,7 +59,7 @@ router.post("/", async (req: Request, res: Response) => {
             job_title,
             job_employer,
             city,
-            user_id
+            user_id : userId
         })
         .returning()
 
@@ -67,11 +74,13 @@ router.post("/", async (req: Request, res: Response) => {
 
 // PUT uppdatera alla fält för ett jobb
 
-router.put("/jobs/:id", async (req: Request, res: Response) => {
+router.put("/:id", async (req: Request, res: Response) => {
 
     try{
         const id = Number(req.params.id)
          const {job_title, job_employer, user_id} = req.body;
+
+         const userId = (req as any).user.id
 
 
     if (!job_title || !job_employer) {
@@ -83,9 +92,12 @@ router.put("/jobs/:id", async (req: Request, res: Response) => {
     .set({
         job_title,
         job_employer,
-        user_id
+        
     })
-    .where(eq(jobs.id, Number(id)))
+    .where(
+        and(eq(jobs.id, Number(id)),
+    eq(jobs.user_id, userId))
+    )
     .returning()
 
     if (!updatedJob) {
@@ -147,11 +159,16 @@ router.patch("/jobs/:id", async (req: Request, res: Response) => {
 router.delete("/jobs/:id", async (req: Request, res: Response) => {
 
     try{
-        const id = Number(req.params.id)
+        const jobId = Number(req.params.id)
+        const userId = (req as any).user.id;
 
         const deletedCount = await db
         .delete(jobs)
-        .where(eq(jobs.id, Number(id)))
+        .where(
+            and(
+                eq(jobs.id, Number(jobId)),
+        eq(jobs.user_id, userId))
+        )
         .returning()
 
         if (deletedCount.length === 0) {

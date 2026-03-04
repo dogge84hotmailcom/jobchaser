@@ -1,37 +1,55 @@
-import {useState} from 'react'
-import {useForm} from 'react-hook-form'
+import { useState } from "react";
+import { useForm } from "react-hook-form";
 
 type LoginForm = {
-    username: string,
-    password: string
-}
+  username: string;
+  password: string;
+};
 
-export default function Signin(){
+export default function Signin() {
+  const { register, handleSubmit } = useForm<LoginForm>();
 
-    const {register, handleSubmit} = useForm<LoginForm>()
+  const onSubmit = async (data: LoginForm) => {
+    try {
+      const res = await fetch("http://localhost:3000/auth/signin", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
 
-    const onSubmit = (data: LoginForm) => {
-        console.log(data)
+      if (!res.ok) {
+        const errorData = await res.json();
+        console.error("Error occured with signin: ", errorData);
+        return;
+      }
+
+      const responseData = await res.json();
+      console.log("Signin went successfully: ", responseData);
+
+      localStorage.setItem("token", responseData.token);
+      alert(`Welcome ${responseData.user.name}!`);
+    } catch (err) {
+      console.error("Error occured with signin: ", err);
     }
+  };
 
-    return (
+  return (
+    <form onSubmit={handleSubmit(onSubmit)}>
+      <label>
+        Username:
+        <input {...register("username")}></input>
+      </label>
 
-        <form onSubmit = {handleSubmit(onSubmit)}>
-            <label>
-                Username:
-                <input {...register("username")}></input>
-            </label>
+      <label>
+        Password:
+        <input type="password" {...register("password")}></input>
+      </label>
 
-            <label>
-                Password:
-                <input type="password" {...register("password")}></input>
-            </label>
+      <button type="submit">Sign in</button>
+    </form>
+  );
 
-            <button type="submit">Sign in</button>
-        </form>
-    )
-
-    /*
+  /*
     const [userName, setUserName] = useState("")
     const [password, setPassword] = useState("")
 
@@ -57,6 +75,4 @@ const handleSubmit = (eve: React.FormEvent<HTMLFormElement>) => {
         </>
     )
         */
-
-
 }
