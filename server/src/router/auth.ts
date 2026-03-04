@@ -3,6 +3,7 @@ import bcrypt from 'bcrypt'
 import { db } from '../db/index.js';
 import { users } from '../db/schema.js';
 import { eq } from "drizzle-orm";
+import jwt from 'jsonwebtoken'
 
 
 const router = Router();
@@ -49,7 +50,7 @@ router.post('/signin', async (req, res) => {
         const [user] = await db
         .select()
         .from(users)
-        .where(eq(users.name, password))
+        .where(eq(users.name, username))
 
         if(!user){
             return res.status(401).json({error: "Invalid credentials"})
@@ -61,9 +62,19 @@ router.post('/signin', async (req, res) => {
             return res.status(401).json({error: "Invalid credentials"})
         }
 
-        // Om password stämmer
+        // payload för JWT
 
-        res.json({message: "Login successful", userId: user.id, name: user.name})
+        const payload = {id: user.id, name: user.name}
+
+        // skapa token
+
+        const token = jwt.sign(payload, process.env.JWT_SECRET!, {expiresIn: "1h"})
+
+        // skicka tillbaka token till frontend
+
+        res.status(200).json({token, user: {id: user.id, name: user.name, email: user.email}})
+
+        
     }
 
     catch(err){
