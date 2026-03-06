@@ -4,8 +4,8 @@ import { useState, useEffect } from "react";
 import type { Job } from "../components/types/apijobs";
 import AddJobForm from "../components/AddJobForm";
 import type { SavedJob } from "../components/types/savedJobs";
-import SavedJobItem from "../components/savedJobsItem";
-import SavedJobsList from "../components/savedJobsList";
+import SavedJobItem from "../components/SavedJobsItem";
+import SavedJobsList from "../components/SavedJobsList";
 
 export default function Jobs() {
   const [results, setResults] = useState<Job[]>([]);
@@ -41,6 +41,30 @@ export default function Jobs() {
     }
 
     findAllJobs();
+  }, []);
+
+  // hämta alla sparade jobb från databasen
+
+  useEffect(() => {
+    async function fetchSavedJobs() {
+      try {
+        const token = localStorage.getItem("token");
+        const response = await fetch("http://localhost:3000/jobs", {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+
+        if (!response.ok) {
+          throw new Error("Kunde inte hämta sparade jobb");
+        }
+
+        const savedJobs = await response.json();
+        setSavedJobs(savedJobs);
+      } catch (err) {
+        console.error("Fel vid hämtning av sparade jobb, ", err);
+      }
+    }
+
+    fetchSavedJobs();
   }, []);
 
   const [searchword, setSearchWord] = useState("");

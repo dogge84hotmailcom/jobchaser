@@ -45,9 +45,18 @@ export default function AddJobForm({
       city: newJob.workplace_address.city,
     };
 
+    const token = localStorage.getItem("token");
+
+    console.log("Token från localStorage:", token); // Logga tokenen
+    console.log("Token finns:", !!token); // Är den här?
+
     const result = await fetch("http://localhost:3000/jobs/", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+
       body: JSON.stringify(bodyToSend),
     });
 

@@ -8,7 +8,7 @@ type RegisterForm = {
 };
 
 export default function Signup() {
-  const { register, handleSubmit } = useForm<RegisterForm>();
+  const { register, handleSubmit, reset } = useForm<RegisterForm>();
 
   const onSubmit = async (data: RegisterForm) => {
     try {
@@ -25,7 +25,11 @@ export default function Signup() {
       }
 
       const newUser = await res.json();
+
       console.log("New user created: ", newUser);
+      alert("New user was created!");
+
+      reset();
     } catch (err) {
       console.error("Error occured with signup: ", err);
     }

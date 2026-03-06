@@ -1,5 +1,5 @@
 import type { SavedJob } from "./types/savedJobs";
-import SavedJobItem from "../components/savedJobsItem";
+import SavedJobItem from "../components/SavedJobsItem";
 
 type Props = {
   jobs: SavedJob[];

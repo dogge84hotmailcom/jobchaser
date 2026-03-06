@@ -7,7 +7,7 @@ type LoginForm = {
 };
 
 export default function Signin() {
-  const { register, handleSubmit } = useForm<LoginForm>();
+  const { register, handleSubmit, reset } = useForm<LoginForm>();
 
   const onSubmit = async (data: LoginForm) => {
     try {
@@ -28,6 +28,8 @@ export default function Signin() {
 
       localStorage.setItem("token", responseData.token);
       alert(`Welcome ${responseData.user.name}!`);
+
+      reset();
     } catch (err) {
       console.error("Error occured with signin: ", err);
     }

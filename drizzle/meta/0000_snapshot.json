@@ -1,6 +1,6 @@
 {
-  "id": "7b38118d-a20b-47fb-b3d5-1e6dfc262513",
-  "prevId": "00000000-0000-0000-0000-000000000000",
+  "id": "965a7882-4545-439f-a1af-126ab92f4a57",
+  "prevId": "7b38118d-a20b-47fb-b3d5-1e6dfc262513",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -79,7 +79,7 @@
         },
         "email": {
           "name": "email",
-          "type": "varchar",
+          "type": "varchar(255)",
           "primaryKey": false,
           "notNull": true
         },
