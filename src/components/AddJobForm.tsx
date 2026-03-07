@@ -79,7 +79,7 @@ export default function AddJobForm({
 
   return (
     <>
-      <form onSubmit={handleSubmit}>
+      <form className="addjob-form" onSubmit={handleSubmit}>
         <label>
           {" "}
           Job title:

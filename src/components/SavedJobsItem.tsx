@@ -6,7 +6,7 @@ type Props = {
 
 export default function SavedJobItem({ job }: Props) {
   return (
-    <li>
+    <li className="saved-job-item">
       <h3>{job.job_title}</h3>
       <p>{job.job_employer}</p>
       <p>{job.city}</p>

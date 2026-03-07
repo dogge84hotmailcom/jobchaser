@@ -36,7 +36,7 @@ export default function Signin() {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)}>
+    <form className="signin-form" onSubmit={handleSubmit(onSubmit)}>
       <label>
         Username:
         <input {...register("username")}></input>

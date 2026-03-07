@@ -8,7 +8,7 @@ export default function JobItem({ job }: PropContract) {
     : "No last date for application";
 
   return (
-    <li>
+    <li className="job-item">
       <h3>{job.headline}</h3>
       <p>{job.employer?.name}</p>
       <p>Last application date: {lastDate}</p>
