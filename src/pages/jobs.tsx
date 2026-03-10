@@ -7,14 +7,17 @@ export default function Jobs() {
   const [results, setResults] = useState<Job[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [offset, setOffset] = useState(0);
 
   useEffect(() => {
     async function findAllJobs(): Promise<void> {
       try {
-        setLoading(true);
+        if (offset === 0) {
+          setLoading(true);
+        }
 
         const getJobs = await fetch(
-          "https://jobsearch.api.jobtechdev.se/search",
+          `https://jobsearch.api.jobtechdev.se/search?limit=12&offset=${offset}`,
         );
 
         if (!getJobs.ok) throw new Error("Något gick fel vid hämtning!");
@@ -25,7 +28,11 @@ export default function Jobs() {
 
         // gjorde denna för att visa tydligt att data laddas
         setTimeout(() => {
-          setResults(updatedJobs.hits);
+          if (offset === 0) {
+            setResults(updatedJobs.hits);
+          } else {
+            setResults((prev) => [...prev, ...updatedJobs.hits]);
+          }
           setLoading(false);
         }, 2000);
       } catch (error) {
@@ -35,7 +42,7 @@ export default function Jobs() {
     }
 
     findAllJobs();
-  }, []);
+  }, [offset]);
 
   const [searchword, setSearchWord] = useState("");
 
@@ -51,6 +58,10 @@ export default function Jobs() {
 
   console.log("results:", results);
   console.log("filteredJobs:", filteredJobs);
+
+  const handleLoadMore = () => {
+    setOffset((prev) => prev + 12);
+  };
 
   return (
     <>
@@ -68,6 +79,10 @@ export default function Jobs() {
           <JobList results={filteredJobs} />
         </>
       )}
+
+      <button onClick={handleLoadMore} className="load-more-btn">
+        Load more jobs
+      </button>
     </>
   );
 }
