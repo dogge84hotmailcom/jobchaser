@@ -2,17 +2,11 @@ import JobList from "../components/joblist";
 import SearchInput from "../components/search";
 import { useState, useEffect } from "react";
 import type { Job } from "../components/types/apijobs";
-import AddJobForm from "../components/AddJobForm";
-import type { SavedJob } from "../components/types/savedJobs";
-import SavedJobItem from "../components/SavedJobsItem";
-import SavedJobsList from "../components/SavedJobsList";
 
 export default function Jobs() {
   const [results, setResults] = useState<Job[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [savedJobs, setSavedJobs] = useState<SavedJob[]>([]);
-  const [latestJob, setLatestJob] = useState<SavedJob | null>(null);
 
   useEffect(() => {
     async function findAllJobs(): Promise<void> {
@@ -43,30 +37,6 @@ export default function Jobs() {
     findAllJobs();
   }, []);
 
-  // hämta alla sparade jobb från databasen
-
-  useEffect(() => {
-    async function fetchSavedJobs() {
-      try {
-        const token = localStorage.getItem("token");
-        const response = await fetch("http://localhost:3000/jobs", {
-          headers: { Authorization: `Bearer ${token}` },
-        });
-
-        if (!response.ok) {
-          throw new Error("Kunde inte hämta sparade jobb");
-        }
-
-        const savedJobs = await response.json();
-        setSavedJobs(savedJobs);
-      } catch (err) {
-        console.error("Fel vid hämtning av sparade jobb, ", err);
-      }
-    }
-
-    fetchSavedJobs();
-  }, []);
-
   const [searchword, setSearchWord] = useState("");
 
   const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -94,13 +64,6 @@ export default function Jobs() {
 
       {!loading && !error && (
         <>
-          <AddJobForm setSavedJobs={setSavedJobs} setLatestJob={setLatestJob} />
-
-          {latestJob && <SavedJobItem job={latestJob} />}
-
-          <h2>All saved jobs:</h2>
-          <SavedJobsList jobs={savedJobs} />
-
           <h2>Search Results:</h2>
           <JobList results={filteredJobs} />
         </>

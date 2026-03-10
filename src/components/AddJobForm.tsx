@@ -111,7 +111,7 @@ export default function AddJobForm({
           ></input>
         </label>
 
-        <button type="submit">Save Job</button>
+        <button type="submit">Create Job</button>
       </form>
     </>
   );
