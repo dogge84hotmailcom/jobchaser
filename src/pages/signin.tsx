@@ -1,13 +1,21 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { useAuthStore } from "../store/authstore";
 
 type LoginForm = {
   username: string;
   password: string;
 };
 
+type SigninResponse = {
+  user: { id: number; name: string; email: string };
+  token: string;
+};
+
 export default function Signin() {
   const { register, handleSubmit, reset } = useForm<LoginForm>();
+
+  const login = useAuthStore((state) => state.login);
 
   const onSubmit = async (data: LoginForm) => {
     try {
@@ -23,10 +31,13 @@ export default function Signin() {
         return;
       }
 
-      const responseData = await res.json();
+      const responseData: SigninResponse = await res.json();
       console.log("Signin went successfully: ", responseData);
 
-      localStorage.setItem("token", responseData.token);
+      // Uppdatera Zustand authstore istället för lösningen localstorage direkt
+      login(responseData.user, responseData.token);
+
+      // localStorage.setItem("token", responseData.token);
       alert(`Welcome ${responseData.user.name}!`);
 
       reset();
@@ -39,7 +50,7 @@ export default function Signin() {
     <form className="signin-form" onSubmit={handleSubmit(onSubmit)}>
       <label>
         Username:
-        <input {...register("username")}></input>
+        <input type="text" {...register("username")}></input>
       </label>
 
       <label>

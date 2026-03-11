@@ -1,8 +1,20 @@
 import { Link } from "react-router-dom";
 import { useTheme } from "./themecontext";
-import { Moon, Sun, Briefcase, LogIn, UserPlus, Bookmark } from "lucide-react";
+import {
+  Moon,
+  Sun,
+  Briefcase,
+  LogIn,
+  UserPlus,
+  Bookmark,
+  LogOut,
+} from "lucide-react";
+import { useAuthStore } from "../store/authstore";
 
 export default function Header() {
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  const logout = useAuthStore((state) => state.logout);
+
   const { theme, toggleTheme } = useTheme();
 
   return (
@@ -16,12 +28,27 @@ export default function Header() {
             <Link to="/jobs" data-tooltip="Jobs">
               <Briefcase size={32} />
             </Link>
-            <Link to="/signin" data-tooltip="Sign in">
-              <LogIn size={32} />
-            </Link>
-            <Link to="/signup" data-tooltip="Create account">
-              <UserPlus size={32} />
-            </Link>
+
+            {isAuthenticated ? (
+              <button
+                onClick={logout}
+                data-tooltip="Sign out"
+                className="signout-button"
+                aria-label="Sign out"
+              >
+                <LogOut size={32} />
+              </button>
+            ) : (
+              <>
+                <Link to="/signin" data-tooltip="Sign in">
+                  <LogIn size={32} />
+                </Link>
+                <Link to="/signup" data-tooltip="Create account">
+                  <UserPlus size={32} />
+                </Link>
+              </>
+            )}
+
             <Link to="/saved-jobs" data-tooltip="Saved Jobs">
               <Bookmark size={32} />
             </Link>
