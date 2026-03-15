@@ -2,6 +2,8 @@ import JobList from "../components/joblist";
 import SearchInput from "../components/search";
 import { useState, useEffect } from "react";
 import type { Job } from "../components/types/apijobs";
+import { useFilterStore } from "../store/filterstore";
+import FilterPanel from "../components/filterpanel";
 
 export default function Jobs() {
   const [results, setResults] = useState<Job[]>([]);
@@ -44,17 +46,36 @@ export default function Jobs() {
     findAllJobs();
   }, [offset]);
 
-  const [searchword, setSearchWord] = useState("");
+  //const [searchword, setSearchWord] = useState("");
+
+  const textFilter = useFilterStore((state) => state.textFilter);
+  const employerFilter = useFilterStore((state) => state.employerFilter);
+  const locationFilter = useFilterStore((state) => state.locationFilter);
+  const setTextFilter = useFilterStore((state) => state.setTextFilter);
 
   const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setSearchWord(event.target.value);
+    setTextFilter(event.target.value);
   };
 
-  const filteredJobs = searchword
-    ? results.filter((j) =>
-        j.headline.toLowerCase().includes(searchword.toLowerCase().trim()),
-      )
-    : results;
+  const filteredJobs = results.filter((job) => {
+    const matchesText = job.headline
+      ?.toLowerCase()
+      .includes(textFilter.toLowerCase().trim());
+
+    const matchesEmployer = employerFilter
+      ? job.employer?.name
+          ?.toLowerCase()
+          .includes(employerFilter.toLowerCase().trim())
+      : true;
+
+    const matchesLocation = locationFilter
+      ? job.workplace_address?.city
+          ?.toLowerCase()
+          .includes(locationFilter.toLowerCase().trim())
+      : true;
+
+    return matchesText && matchesEmployer && matchesLocation;
+  });
 
   console.log("results:", results);
   console.log("filteredJobs:", filteredJobs);
@@ -66,9 +87,11 @@ export default function Jobs() {
   return (
     <>
       <SearchInput
-        searchword={searchword}
+        searchword={textFilter}
         onSearchChange={handleSearchChange}
       />
+
+      <FilterPanel />
 
       {loading && <p>Loading...</p>}
       {error && <p>{error}</p>}

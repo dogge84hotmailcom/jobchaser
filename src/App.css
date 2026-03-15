@@ -67,13 +67,15 @@ body.dark .header {
   display: flex;
   align-items: center;
   gap: 2rem;
+  color: #646cff
 }
 
 .header-control button {
   margin-left: 9rem;
 }
 
-.theme-toggle {
+.theme-toggle,
+.signout-button {
   background: none;
   border: none;
   cursor: pointer;
@@ -95,7 +97,8 @@ body.dark .header {
 }
 
 .header-nav a,
-.theme-toggle{
+.theme-toggle,
+.signout-button{
   position: relative;
 }
 
@@ -108,7 +111,8 @@ body.dark .header {
 }
 
 
-.header-nav a:hover::after{
+.header-nav a:hover::after,
+.signout-button:hover::after{
   content: attr(data-tooltip);
   position: absolute;
   bottom: -35px;
