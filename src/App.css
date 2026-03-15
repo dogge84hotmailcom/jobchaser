@@ -51,6 +51,12 @@ body.dark .app-container{
   transition: background-color 0.3s, color 0.3s;
 }
 
+.header-headline{
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 body.dark .header {
   background-color: #1a1a1a;
   color: white;
@@ -72,6 +78,15 @@ body.dark .header {
 
 .header-control button {
   margin-left: 9rem;
+}
+
+.active-filters-icon {
+  background-color: #e63946;
+  color: white;
+  border-radius: 50%;
+  padding: 0.2em 0.6em;
+  font-size: 0.8rem;
+  margin-left: 0.5em;
 }
 
 .theme-toggle,

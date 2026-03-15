@@ -1,26 +1,19 @@
 import { useFilterStore } from "../store/filterstore";
 
 export default function FilterPanel() {
-  const textFilter = useFilterStore((state) => state.textFilter);
   const employerFilter = useFilterStore((state) => state.employerFilter);
   const locationFilter = useFilterStore((state) => state.locationFilter);
+  const deadlineFilter = useFilterStore((state) => state.deadlineFilter);
 
-  const setTextFilter = useFilterStore((state) => state.setTextFilter);
   const setEmployerFilter = useFilterStore((state) => state.setEmployerFilter);
   const setLocationFilter = useFilterStore((state) => state.setLocationFilter);
+  const setDeadlineFilter = useFilterStore((state) => state.setDeadlineFilter);
 
   const clearFilters = useFilterStore((state) => state.clearFilters);
 
   return (
     <div className="filter-panel">
       <h3>Filters</h3>
-
-      <input
-        type="text"
-        placeholder="Search job title..."
-        value={textFilter}
-        onChange={(e) => setTextFilter(e.target.value)}
-      />
 
       <input
         type="text"
@@ -35,6 +28,16 @@ export default function FilterPanel() {
         value={locationFilter}
         onChange={(e) => setLocationFilter(e.target.value)}
       />
+
+      <label>
+        Last application date:
+        <input
+          type="date"
+          placeholder="Last application date..."
+          value={deadlineFilter}
+          onChange={(e) => setDeadlineFilter(e.target.value)}
+        />
+      </label>
     </div>
   );
 }

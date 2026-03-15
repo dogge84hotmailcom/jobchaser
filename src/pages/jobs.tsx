@@ -6,6 +6,7 @@ import { useFilterStore } from "../store/filterstore";
 import FilterPanel from "../components/filterpanel";
 
 export default function Jobs() {
+  // const [searchword, setSearchWord] = useState("");
   const [results, setResults] = useState<Job[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -49,18 +50,20 @@ export default function Jobs() {
   //const [searchword, setSearchWord] = useState("");
 
   const textFilter = useFilterStore((state) => state.textFilter);
+  const setTextFilter = useFilterStore((state) => state.setTextFilter);
+
   const employerFilter = useFilterStore((state) => state.employerFilter);
   const locationFilter = useFilterStore((state) => state.locationFilter);
-  const setTextFilter = useFilterStore((state) => state.setTextFilter);
+  const deadlineFilter = useFilterStore((state) => state.deadlineFilter);
 
   const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setTextFilter(event.target.value);
   };
 
   const filteredJobs = results.filter((job) => {
-    const matchesText = job.headline
-      ?.toLowerCase()
-      .includes(textFilter.toLowerCase().trim());
+    const matchesText = textFilter
+      ? job.headline.toLowerCase().includes(textFilter.toLowerCase().trim())
+      : true;
 
     const matchesEmployer = employerFilter
       ? job.employer?.name
@@ -74,7 +77,11 @@ export default function Jobs() {
           .includes(locationFilter.toLowerCase().trim())
       : true;
 
-    return matchesText && matchesEmployer && matchesLocation;
+    const matchesDeadline = deadlineFilter
+      ? job.application_deadline?.startsWith(deadlineFilter)
+      : true;
+
+    return matchesText && matchesEmployer && matchesLocation && matchesDeadline;
   });
 
   console.log("results:", results);
@@ -88,7 +95,7 @@ export default function Jobs() {
     <>
       <SearchInput
         searchword={textFilter}
-        onSearchChange={handleSearchChange}
+        onSearchChange={(e) => setTextFilter(e.target.value)}
       />
 
       <FilterPanel />

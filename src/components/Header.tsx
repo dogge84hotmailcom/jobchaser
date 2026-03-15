@@ -10,6 +10,7 @@ import {
   LogOut,
 } from "lucide-react";
 import { useAuthStore } from "../store/authstore";
+import { useFilterStore } from "../store/filterstore";
 
 export default function Header() {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
@@ -17,11 +18,27 @@ export default function Header() {
 
   const { theme, toggleTheme } = useTheme();
 
+  // Läser in alla filter från store
+  const textFilter = useFilterStore((state) => state.textFilter);
+  const employerFilter = useFilterStore((state) => state.employerFilter);
+  const locationFilter = useFilterStore((state) => state.locationFilter);
+  const deadlineFilter = useFilterStore((state) => state.deadlineFilter);
+
+  const activeFilters = [
+    textFilter,
+    employerFilter,
+    locationFilter,
+    deadlineFilter,
+  ].filter((filter) => filter && filter.trim() !== "").length;
+
   return (
     <>
       <header className="header">
         <div className="header-headline">
           <h1>Jobchaser</h1>
+          {activeFilters > 0 && (
+            <span className="active-filters-icon">{activeFilters}</span>
+          )}
         </div>
         <div className="header-control">
           <nav className="header-nav">
