@@ -31,8 +31,7 @@
 ## Vad är lokalt state i React? Vad är syftet med Hook:en `useState`?
 
 Det är ett state/tillstånd som i regel bara berör den komponent där den är skapad.
-**useState** används för att spara värde mellan renders och för att trigga en ny render när state ändras. Detta genom att man använder en variabel för nuvarande state och en funktion
-för att uppdatera denna variabel när state förändras.
+**useState** används för att spara värde mellan renders och för att trigga en ny render när state ändras. Detta genom att man använder en variabel för nuvarande state och en funktion för att uppdatera denna variabel när state förändras.
 
 ## Vad är skillnaden mellan state och props?
 

@@ -13,9 +13,10 @@ export default function FilterPanel() {
 
   return (
     <div className="filter-panel">
-      <h3>Filters</h3>
+      <h3>Filters:</h3>
 
       <input
+        className="filter-panel-input"
         type="text"
         placeholder="Employer name..."
         value={employerFilter}
@@ -23,6 +24,7 @@ export default function FilterPanel() {
       />
 
       <input
+        className="filter-panel-input"
         type="text"
         placeholder="Location..."
         value={locationFilter}
@@ -32,6 +34,7 @@ export default function FilterPanel() {
       <label>
         Last application date:
         <input
+          className="filter-panel-input"
           type="date"
           placeholder="Last application date..."
           value={deadlineFilter}

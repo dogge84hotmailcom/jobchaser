@@ -78,7 +78,7 @@ export default function Jobs() {
       : true;
 
     const matchesDeadline = deadlineFilter
-      ? job.application_deadline?.startsWith(deadlineFilter)
+      ? (job.application_deadline?.slice(0, 10) ?? "") >= deadlineFilter
       : true;
 
     return matchesText && matchesEmployer && matchesLocation && matchesDeadline;

@@ -2,6 +2,7 @@ import type { NewJob } from "./types/addNewJob";
 import { useState } from "react";
 import type { Job } from "./types/apijobs";
 import type { SavedJob } from "./types/savedJobs";
+import { useAuthStore } from "../store/authstore";
 
 type AddJobFormProps = {
   setSavedJobs: React.Dispatch<React.SetStateAction<SavedJob[]>>;
@@ -17,6 +18,8 @@ export default function AddJobForm({
     employer: { name: "" },
     workplace_address: { city: "" },
   });
+
+  const token = useAuthStore((state) => state.token);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -44,8 +47,6 @@ export default function AddJobForm({
       job_employer: newJob.employer.name,
       city: newJob.workplace_address.city,
     };
-
-    const token = localStorage.getItem("token");
 
     console.log("Token från localStorage:", token); // Logga tokenen
     console.log("Token finns:", !!token); // Är den här?
@@ -94,6 +95,7 @@ export default function AddJobForm({
           {" "}
           Job employer:
           <input
+            className="addjob-input"
             type="text"
             name="employer.name"
             value={newJob.employer.name}
@@ -104,6 +106,7 @@ export default function AddJobForm({
           {" "}
           Job location:
           <input
+            className="addjob-input"
             type="text"
             name="workplace_address.city"
             value={newJob.workplace_address.city}
@@ -111,7 +114,9 @@ export default function AddJobForm({
           ></input>
         </label>
 
-        <button type="submit">Create Job</button>
+        <button className="form-btn" type="submit">
+          Create Job
+        </button>
       </form>
     </>
   );

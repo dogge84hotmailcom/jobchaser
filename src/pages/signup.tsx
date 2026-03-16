@@ -39,20 +39,26 @@ export default function Signup() {
     <form className="signup-form" onSubmit={handleSubmit(onSubmit)}>
       <label>
         Name:
-        <input {...register("name")}></input>
+        <input className="signup-input" {...register("name")}></input>
       </label>
 
       <label>
         Email:
-        <input {...register("email")}></input>
+        <input className="signup-input" {...register("email")}></input>
       </label>
 
       <label>
         Create Password:
-        <input type="password" {...register("password")}></input>
+        <input
+          className="signup-input"
+          type="password"
+          {...register("password")}
+        ></input>
       </label>
 
-      <button type="submit">Sign Up</button>
+      <button className="form-btn" type="submit">
+        Sign Up
+      </button>
     </form>
   );
 

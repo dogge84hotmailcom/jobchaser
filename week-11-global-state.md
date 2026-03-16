@@ -118,7 +118,9 @@ Fördelar:
 
 - Det är färdiginstallerat i React och inga externa nedladdningar krävs.
 - Det går snabbt att skriva set up-koden och att komma igång.
+
   Nackdelar:
+
 - Ju fler komponenter som är inblandade, desto svårare blir det att debugga.
 - Context API fungerar sämre för dynamisk data som ändras ofta.
 - När data ändras re-renderas alla komponenter som använder denna Context, även om de inte behöver det.
@@ -129,7 +131,7 @@ Det fungerar som ett globalt filter för hela applikationen som alla komponenter
 
 ## När är det motiverat att införa globalt state i ett projekt?
 
-När man ska använda sig av states som berör flera komponenter, oavsett hur ofta de uppdateras. Om bara 1-2 komponenter använder sig av datan kan man använda sig av lokalt state istället.
+När man ska använda sig av states som berör flera komponenter, oavsett hur ofta de uppdateras. Om bara 1-2 komponenter använder sig av datan kan man använda lokalt state istället.
 
 ---
 
@@ -141,7 +143,7 @@ Det är för att alla delar av applikationen behöver renderas när auth-state �
 
 # Hur säkerställer man att **skyddade routes verkligen är skyddade**?
 
-Man kan använda sig av en **ProtectedRoute** som kontrollerar att token finns innan man skickas vidare. Man kan även använda en backend **Middleware** som kontrollerar token på servern. På detta sätt kontrolleras route bådfe i frontend och backend.
+Man kan använda sig av en **ProtectedRoute** som kontrollerar att token finns innan man skickas vidare. Man kan även använda en backend **Middleware** som kontrollerar token på servern. På detta sätt kontrolleras route både i frontend och backend.
 
 ## Vad händer om en **token går ut** medan användaren är aktiv i appen?
 

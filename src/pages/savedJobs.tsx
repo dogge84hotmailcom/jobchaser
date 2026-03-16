@@ -3,17 +3,19 @@ import AddJobForm from "../components/AddJobForm";
 import SavedJobsList from "../components/SavedJobsList";
 import SavedJobItem from "../components/SavedJobsItem";
 import type { SavedJob } from "../components/types/savedJobs";
+import { useAuthStore } from "../store/authstore";
 
 export default function SavedJobs() {
   const [savedJobs, setSavedJobs] = useState<SavedJob[]>([]);
   const [latestJob, setLatestJob] = useState<SavedJob | null>(null);
+
+  const token = useAuthStore((state) => state.token);
 
   // hämta alla sparade jobb från databasen
 
   useEffect(() => {
     async function fetchSavedJobs() {
       try {
-        const token = localStorage.getItem("token");
         const response = await fetch("http://localhost:3000/jobs", {
           headers: { Authorization: `Bearer ${token}` },
         });

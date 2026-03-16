@@ -50,15 +50,25 @@ export default function Signin() {
     <form className="signin-form" onSubmit={handleSubmit(onSubmit)}>
       <label>
         Username:
-        <input type="text" {...register("username")}></input>
+        <input
+          className="signin-input"
+          type="text"
+          {...register("username")}
+        ></input>
       </label>
 
       <label>
         Password:
-        <input type="password" {...register("password")}></input>
+        <input
+          className="signin-input"
+          type="password"
+          {...register("password")}
+        ></input>
       </label>
 
-      <button type="submit">Sign in</button>
+      <button className="form-btn" type="submit">
+        Sign in
+      </button>
     </form>
   );
 

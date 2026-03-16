@@ -14,10 +14,11 @@ export default function SearchInput({
   return (
     <form onSubmit={handleSubmit}>
       <label>
-        Jobsearcher:
+        <h3>Jobsearcher:</h3>
         <input
           className="inputSearchWord"
           type="text"
+          placeholder="Job title..."
           value={searchword}
           onChange={onSearchChange}
         ></input>

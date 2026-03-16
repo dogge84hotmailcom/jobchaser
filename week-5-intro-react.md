@@ -34,25 +34,22 @@ Besvara kortfattat i denna fil eller i en separat `theory-week-5.md`:
 
 React skapades 2013 av Jordan Walke som var en utvecklare på Facebook. Från början lanserades det som ett Open Source-projekt på GitHub.
 
-React skapades för att göra arbetet lättare för utvecklare, som att skapa mindre komponenter med specifika ansvarsområden istället för
-att skriva all kod i en enda stor fil.
+React skapades för att göra arbetet lättare för utvecklare, som att skapa mindre komponenter med specifika ansvarsområden istället för att skriva all kod i en enda stor fil.
 
 React införde även rutinen att jobba med **states** i en applikation. States håller koll på vilken data som eventuellt har förändrats på sidan och uppdaterar endast denna del av gränssnittet, istället för att hela sidan laddas om på nytt. Detta gör det möjligt att skapa **Single Page Applications (SPA)** som uppdaterar innehållet på en sida dynamiskt, vilket även ökar prestandan och gör upplevelsen för användaren bättre.
 
-React håller koll DOM:en och uppdaterar den vid behov, till skillnad från det gamla sättet där utvecklaren behövde rendera
+React håller koll på DOM:en och uppdaterar den vid behov, till skillnad från det gamla sättet där utvecklaren behövde rendera
 DOM:en manuellt. Det gamla sättet fungerade men var tidskrävande och repetitivt och React gjorde jobbet lättare och effektivare.
 
 React gjorde det helt enkelt enklare att bygga, skala och underhålla större frontend-applikationer.
 
 ## Vad är JSX?
 
-JSX står för Javascript XML och är ett tillägg till syntaxen som gör det möjligt att skriva HTML-liknande struktur i Javascript-koden, ofta
-använd inom React.
+JSX står för **Javascript XML** och är ett tillägg till syntaxen som gör det möjligt att skriva HTML-liknande struktur i Javascript-koden, ofta använd inom React.
 
 JSX gör det lättare att läsa och förstå koden och gör det enklare att strukturera en komponent.
 
-Även om JSX liknar HTML är det fortfarande Javascript och det gör det möjligt att hantera variabler och göra annan Javascript-kod inne
-i HTML-liknande taggar.
+Även om JSX liknar HTML är det fortfarande Javascript och det gör det möjligt att hantera variabler och göra annan Javascript-kod inne i HTML-liknande taggar.
 
 ## Vad är en komponent i React?
 

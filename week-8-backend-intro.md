@@ -118,7 +118,7 @@ Det som skiljer dessa databaser åt kan vara vilka datatyper de stödjer, hur v�
 
 ## Vad är ett ER-diagram (Entity-Relationship) och varför är det användbart?
 
-Det är ett sätt att visualisera uppbyggnaden av en databas. Man visa vilka entiteter (i regel objekt) som finns, vilka attribut de har och hur de är sammankopplade i projektet.
+Det är ett sätt att visualisera uppbyggnaden av en databas. Man visar vilka entiteter (i regel objekt) som finns, vilka attribut de har och hur de är sammankopplade i projektet.
 
 ## Förklara de tre typerna av relationer och hur de används för att skapa kopplingar mellan tabeller:
 
@@ -155,4 +155,4 @@ datan på, t.ex. som JSON-data, key value-poster eller som grafer.
 
 ## I vilka situationer passar respektive databastyp bäst?
 
-NoSQL används främst när datan som behöver lagras kan se olika ut, t.ex. för appar med många användare. SQL används när man på förhand vet att datan kommer att vara strukturerad på ett visst sätt och sok lämpar sig för tabeller, t.ex vid tydliga entiteter som produkter i en försäljningsapp.
+NoSQL används främst när datan som behöver lagras kan se olika ut, t.ex. för appar med många användare. SQL används när man på förhand vet att datan kommer att vara strukturerad på ett visst sätt och som lämpar sig för tabeller, t.ex vid tydliga entiteter som produkter i en försäljningsapp.
