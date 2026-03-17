@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import AddJobForm from "../components/AddJobForm";
 import SavedJobsList from "../components/SavedJobsList";
 import SavedJobItem from "../components/SavedJobsItem";
-import type { SavedJob } from "../components/types/savedJobs";
+import type { SavedJob } from "../types/savedJobs";
 import { useAuthStore } from "../store/authstore";
 
 export default function SavedJobs() {

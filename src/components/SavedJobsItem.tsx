@@ -1,4 +1,4 @@
-import type { SavedJob } from "./types/savedJobs";
+import type { SavedJob } from "../types/savedJobs";
 
 type Props = {
   job: SavedJob;

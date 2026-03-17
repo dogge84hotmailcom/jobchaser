@@ -1,7 +1,6 @@
-import type { NewJob } from "./types/addNewJob";
+import type { NewJob } from "../types/addNewJob";
 import { useState } from "react";
-import type { Job } from "./types/apijobs";
-import type { SavedJob } from "./types/savedJobs";
+import type { SavedJob } from "../types/savedJobs";
 import { useAuthStore } from "../store/authstore";
 
 type AddJobFormProps = {

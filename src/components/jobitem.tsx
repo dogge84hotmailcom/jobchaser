@@ -1,4 +1,4 @@
-import type { Job } from "./types/apijobs";
+import type { Job } from "../types/apijobs";
 
 type PropContract = { job: Job };
 

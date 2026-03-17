@@ -1,4 +1,4 @@
-import type { Job } from "./types/apijobs.ts";
+import type { Job } from "../types/apijobs.ts";
 import JobItem from "./jobitem.tsx";
 
 type PropContract = { results: Job[] };

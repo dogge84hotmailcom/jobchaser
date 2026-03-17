@@ -1,4 +1,4 @@
-import type {Job} from './components/types/job'
+import type {Job} from './types/job'
 import photosnap from './assets/photosnap.svg'
 import manage from './assets/manage.svg'
 import account from './assets/account.svg'

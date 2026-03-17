@@ -1,7 +1,7 @@
 import JobList from "../components/joblist";
 import SearchInput from "../components/search";
 import { useState, useEffect } from "react";
-import type { Job } from "../components/types/apijobs";
+import type { Job } from "../types/apijobs";
 import { useFilterStore } from "../store/filterstore";
 import FilterPanel from "../components/filterpanel";
 
