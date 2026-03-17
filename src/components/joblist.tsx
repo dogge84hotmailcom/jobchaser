@@ -10,8 +10,10 @@ export default function JobList({ results }: PropContract) {
         {results.length === 0 ? (
           <li>No jobs</li>
         ) : (
-          results.map((job) => {
-            return <JobItem key={job.id} job={job} />;
+          // Skapa en unik key så att inte ett jobb visas fler än en gång
+          results.map((job, index) => {
+            const uniqueKey = `${job.id}-${job.headline}-${index}`;
+            return <JobItem key={uniqueKey} job={job} />;
           })
         )}
       </ul>
