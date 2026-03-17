@@ -6,7 +6,6 @@ import { useFilterStore } from "../store/filterstore";
 import FilterPanel from "../components/filterpanel";
 
 export default function Jobs() {
-  // const [searchword, setSearchWord] = useState("");
   const [results, setResults] = useState<Job[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -46,8 +45,6 @@ export default function Jobs() {
 
     findAllJobs();
   }, [offset]);
-
-  //const [searchword, setSearchWord] = useState("");
 
   const textFilter = useFilterStore((state) => state.textFilter);
   const setTextFilter = useFilterStore((state) => state.setTextFilter);
@@ -95,7 +92,7 @@ export default function Jobs() {
     <>
       <SearchInput
         searchword={textFilter}
-        onSearchChange={(e) => setTextFilter(e.target.value)}
+        onSearchChange={handleSearchChange}
       />
 
       <FilterPanel />
