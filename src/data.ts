@@ -1,3 +1,5 @@
+// OBS - DENNA FIL ANVÄNDS ENDAST NÄR MAN VILL TESTA APPEN UTAN FETCH API
+
 import type {Job} from './types/job'
 import photosnap from './assets/photosnap.svg'
 import manage from './assets/manage.svg'

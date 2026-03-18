@@ -36,7 +36,6 @@ export default function Signin() {
       // Uppdatera Zustand authstore istället för lösningen localstorage direkt
       login(responseData.user, responseData.token);
 
-      // localStorage.setItem("token", responseData.token);
       alert(`Welcome ${responseData.user.name}!`);
 
       reset();
@@ -70,31 +69,4 @@ export default function Signin() {
       </button>
     </form>
   );
-
-  /*
-    const [userName, setUserName] = useState("")
-    const [password, setPassword] = useState("")
-
-    
-const handleSubmit = (eve: React.FormEvent<HTMLFormElement>) => {
-    eve.preventDefault()
-}
-
-    return (
-        <>
-        <form onSubmit= {handleSubmit}>
-            <label>User Name: 
-            <input className="inputUserName" type="text" value={userName} onChange= {(e) => setUserName(e.target.value)}></input>
-            </label>
-
-            <label>Password: 
-            <input className="inputPassword" type="text" value={password} onChange= {(e) => setPassword(e.target.value)} ></input>
-            </label>
-
-            <button type="submit">Sign in</button>
-
-        </form>
-        </>
-    )
-        */
 }

@@ -34,6 +34,12 @@ Projektet är indelat enligt klient och server, där kopplingen sker med HTTP re
 
 ## Installering
 
+### Förutsättningar
+
+- Node.js
+- PostgreSQL installerat lokalt
+- Git
+
 ### 1. Klona projektet
 
 git clone <repo-url>

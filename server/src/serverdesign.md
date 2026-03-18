@@ -1,18 +1,21 @@
 users -
 id
 email
+password
 
 jobs -
 id
 job title
 job employer
+city
 user id
 
-+-----------------+ +------------------+
-| User | | Job |
-+-----------------+ +------------------+
-| id (PK) |<--------- | user_id (FK) |
-| email | | id (PK) |
-+-----------------+ | title |
-| employer |
-+------------------+
++-----------------+ +--------------------+
+| users | | jobs |
++-----------------+ +--------------------+
+| id (PK) |<-------- | user_id (FK) |
+| name | | id (PK) |
+| email | | job_title |
+| password | | job_employer |
++-----------------+ | city |
++--------------------+

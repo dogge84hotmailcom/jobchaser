@@ -1,3 +1,5 @@
+// OBS - DENNA FIL ERSATTES MED DRIZZLE ORM
+
 import 'dotenv/config'
 import express from 'express'
 import type {Request, Response} from 'express'

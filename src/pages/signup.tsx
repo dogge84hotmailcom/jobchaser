@@ -60,35 +60,4 @@ export default function Signup() {
       </button>
     </form>
   );
-
-  /*
-    const [name, setName] = useState("")
-    const [email, setEmail] = useState("")
-    const [password, setPassword] = useState("")
-
-       
-const handleSubmit = (eve: React.FormEvent<HTMLFormElement>) => {
-    eve.preventDefault()
-}
-
-    return (
-
-        <form onSubmit= {handleSubmit}>
-            <label>Name: 
-            <input className="inputName" type="text" value={name} onChange= {(e) => setName(e.target.value)}></input>
-            </label>
-
-            <label>Email: 
-            <input className="inputEmail" type="email" value={email} onChange= {(e) => setEmail(e.target.value)} ></input>
-            </label>
-
-            <label>Create Password: 
-            <input className="createPassword" type="text" value={password} onChange= {(e) => setPassword(e.target.value)} ></input>
-            </label>
-
-            <button type="submit">Sign Up</button>
-            
-        </form>
-    )
-        */
 }

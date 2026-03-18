@@ -3,6 +3,8 @@ import { Pool } from 'pg'
 import dotenv from 'dotenv'
 import path from 'path'
 
+
+// hjälper backend att hitta .env
 const envPath = path.resolve(process.cwd(), '..', '.env');
 console.log('Loading .env from:', envPath);
 
@@ -21,13 +23,3 @@ const pool = new Pool({
 });
 
 export const db = drizzle(pool);
-/*
-import {drizzle} from 'drizzle-orm/node-postgres'
-import {Pool} from 'pg'
-import 'dotenv/config'
-
-const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
-})
-
-export const db = drizzle(pool);*/
