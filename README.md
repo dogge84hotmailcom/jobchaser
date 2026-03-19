@@ -4,7 +4,7 @@
 
 ## Projektöversikt
 
-En applikation som hämtar en lista med lediga jobb från ett externt API. Listan kan sedan filtreras med ett sökord på jobbtitel, namn på arbetsgivare, geografisk plats och jobb som har visst sista ansökningsdatum. Appen erbjuder även användare att skapa konto där man kan skapa egna jobb och spara dessa i en databas. Ytterligare funktioner är en filtreringsräknare samt möjligheten att växla mellan dark och light mode.
+En applikation som hämtar en lista med lediga jobb från ett externt API. Listan kan sedan filtreras med ett sökord på jobbtitel, namn på arbetsgivare, geografisk plats och jobb som har ett visst sista ansökningsdatum. Appen erbjuder även användare att skapa konto där man kan skapa egna jobb och spara dessa i en databas. Ytterligare funktioner är en filtreringsräknare samt möjligheten att växla mellan dark och light mode.
 
 ## Techstack
 
@@ -29,7 +29,7 @@ Projektet är indelat enligt klient och server, där kopplingen sker med HTTP re
 
 - Appen är inte responsivt designad för mobiler
 - Användaren kan inte spara ett jobb direkt från API:et, behöver skapa jobbet själv först
-- Felhantering kan utvecklas och även visas för användaren och inte bara utvecklaren
+- Felhantering kan utvecklas och även visas för användaren och inte bara för utvecklaren
 - Inga unit tests
 
 ## Installering

@@ -47,8 +47,8 @@ export default function AddJobForm({
       city: newJob.workplace_address.city,
     };
 
-    console.log("Token från localStorage:", token); // Logga tokenen
-    console.log("Token finns:", !!token); // Är den här?
+    console.log("Token från localStorage:", token);
+    console.log("Token finns:", !!token);
 
     const result = await fetch("http://localhost:3000/jobs/", {
       method: "POST",
